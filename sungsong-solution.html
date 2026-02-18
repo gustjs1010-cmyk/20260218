@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성공솔루션 | 보험설계사 브랜딩 전문</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --cream: #F8F4ED;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --light-gray: #F3F0EB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    margin-bottom: 32px;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 48px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 44px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 60px;
+    background: rgba(201,168,76,0.3);
+    align-self: center;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 16px 36px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ─── PAIN POINTS ─── */
+  .pain {
+    background: var(--white);
+    padding: 100px 24px;
+  }
+
+  .pain-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 20px;
+    color: var(--navy);
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .pain-card {
+    border-left: 3px solid var(--gold);
+    padding: 28px 28px 28px 24px;
+    background: var(--light-gray);
+  }
+
+  .pain-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #374151;
+  }
+
+  .pain-card p::before {
+    content: '"';
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  /* ─── WHY US ─── */
+  .why {
+    background: var(--navy);
+    padding: 100px 24px;
+  }
+
+  .why-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .why .section-title {
+    color: var(--white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .why-card {
+    padding: 40px 32px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: var(--gold);
+  }
+
+  .why-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .why-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+
+  /* ─── RESULTS ─── */
+  .results {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .results-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+    background: var(--navy);
+  }
+
+  .result-item {
+    background: var(--navy);
+    padding: 48px 32px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .result-item:hover {
+    background: #162032;
+  }
+
+  .result-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .result-unit {
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .result-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* CASES */
+  .cases {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .case-card {
+    background: var(--white);
+    padding: 36px 32px;
+    border-top: 4px solid var(--gold);
+  }
+
+  .case-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .case-card h4 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+
+  .case-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .case-result {
+    margin-top: 20px;
+    background: var(--light-gray);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ─── PROCESS ─── */
+  .process {
+    background: var(--white);
+    padding: 100px 24px;
+  }
+
+  .process-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .process-steps {
+    margin-top: 60px;
+    display: grid;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 40px 0;
+    border-bottom: 1px solid #E5E7EB;
+    align-items: start;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .step-content h3 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+
+  .step-content p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+  }
+
+  /* ─── PRICING ─── */
+  .pricing {
+    background: var(--navy);
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .pricing .section-title {
+    color: var(--white);
+  }
+
+  .pricing-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 56px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pricing-card {
+    flex: 1;
+    min-width: 260px;
+    max-width: 360px;
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 48px 36px;
+    text-align: left;
+    transition: all 0.3s;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .pricing-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .pricing-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .pricing-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .pricing-price span {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  .pricing-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin: 8px 0 28px;
+    line-height: 1.6;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .pricing-features li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── TRUST / ABOUT ─── */
+  .trust {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .trust-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .trust-inner { grid-template-columns: 1fr; gap: 40px; }
+    .divider-v { display: none; }
+  }
+
+  .trust-left h2 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(24px, 3.5vw, 38px);
+    line-height: 1.4;
+    margin-bottom: 24px;
+    color: var(--navy);
+  }
+
+  .trust-left p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.9;
+  }
+
+  .trust-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .trust-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .trust-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .trust-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .trust-item p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA ─── */
+  .cta {
+    background: var(--gold);
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .cta h2 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+
+  .cta p {
+    font-size: 16px;
+    color: rgba(13,27,42,0.7);
+    margin-bottom: 48px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .btn-dark {
+    background: var(--navy);
+    color: var(--white);
+    padding: 18px 40px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-dark:hover {
+    background: #162032;
+    transform: translateY(-2px);
+  }
+
+  .cta-contact {
+    font-size: 14px;
+    color: rgba(13,27,42,0.6);
+  }
+
+  .cta-contact strong {
+    color: var(--navy);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #090F17;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  footer .logo {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── STICKY NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(9,15,23,0.95);
+    backdrop-filter: blur(12px);
+    padding: 14px 32px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* Kakao button */
+  .kakao-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: #FEE500;
+    color: #3C1E1E;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 200;
+    transition: all 0.3s;
+  }
+
+  .kakao-float:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">성공솔루션</a>
+  <a class="nav-cta" href="https://pf.kakao.com/_xgnxcfn" target="_blank">무료 상담 신청</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">보험설계사 브랜딩 전문 광고대행사</span>
+  <h1>고객이 먼저<br><span>찾아오는</span> 설계사</h1>
+  <p class="hero-sub">인스타그램 · 블로그 콘텐츠로 관심 고객을 직접 연결합니다</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">50<span style="font-size:24px">+</span></span>
+      <div class="label">누적 관리 설계사</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="hero-stat">
+      <span class="num">94<span style="font-size:24px">%</span></span>
+      <div class="label">3개월 내 문의 증가율</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="hero-stat">
+      <span class="num">3<span style="font-size:24px">년</span></span>
+      <div class="label">원수사 2년 · 대리점 1년</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="https://pf.kakao.com/_xgnxcfn" target="_blank">카카오톡 상담하기</a>
+    <a class="btn-outline" href="#process">서비스 알아보기</a>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="pain-inner">
+    <div class="section-label reveal">이런 고민, 있으신가요?</div>
+    <h2 class="section-title reveal">설계사님들이 가장 많이<br>호소하는 문제들입니다</h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <p>지인 영업은 이제 한계예요. 새로운 고객을 어디서 찾아야 할지 모르겠어요.</p>
+      </div>
+      <div class="pain-card reveal">
+        <p>SNS를 해야 한다는 건 알지만, 뭘 올려야 할지 막막하고 시간도 없어요.</p>
+      </div>
+      <div class="pain-card reveal">
+        <p>보험 콘텐츠는 심의가 필요해서 무작정 올릴 수도 없잖아요. 어떻게 해야 하나요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="section-label reveal" style="color:var(--gold-light)">왜 성공솔루션인가</div>
+    <h2 class="section-title reveal">업계를 아는 사람이<br>만드는 마케팅이 다릅니다</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">📋</span>
+        <h3>심의 대행 원스톱</h3>
+        <p>보험 콘텐츠는 보험협회 심의 없이는 발행 불가합니다. 저희가 심의 신청부터 완료까지 전부 대행해 드립니다. 설계사님은 기다리기만 하면 됩니다.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🏢</span>
+        <h3>원수사 2년 · 대리점 1년 경험</h3>
+        <p>대표가 원수사 2년, 대리점 1년 총 3년의 현직 경력을 보유하고 있습니다. 설계사의 언어로 이야기하고, 업계 특수성을 이해한 콘텐츠를 만듭니다.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🎯</span>
+        <h3>관심 고객 직접 연결</h3>
+        <p>콘텐츠를 보고 관심이 생긴 잠재 고객이 설계사님께 직접 연락합니다. 불필요한 영업 없이 이미 관심 있는 고객만 옵니다.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🤝</span>
+        <h3>1:1 밀착 관리</h3>
+        <p>담당자 배정 없이 대표가 직접 소통하고 관리합니다. 설계사님의 상황에 맞춰 빠르게 피드백하고 전략을 조율해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="results-inner">
+    <div class="section-label reveal">실제 성과</div>
+    <h2 class="section-title reveal">숫자로 증명하는<br>성공솔루션의 결과</h2>
+
+    <div class="results-grid reveal">
+      <div class="result-item">
+        <span class="result-num">3<span class="result-unit">개월</span></span>
+        <div class="result-label">평균 첫 문의<br>발생까지 기간</div>
+      </div>
+      <div class="result-item">
+        <span class="result-num">8<span class="result-unit">배</span></span>
+        <div class="result-label">콘텐츠 운영 후<br>평균 계정 노출 증가</div>
+      </div>
+      <div class="result-item">
+        <span class="result-num">↑<span class="result-unit"></span></span>
+        <div class="result-label">리쿠르팅을 통한<br>조직 증대</div>
+      </div>
+    </div>
+
+    <div class="cases">
+      <div class="case-card reveal">
+        <div class="case-tag">CASE 01</div>
+        <h4>생보 설계사 A님 — 블로그 집중 운영</h4>
+        <p>기존에 SNS 경험이 전혀 없었던 초보 설계사. 블로그 콘텐츠 발행 3개월 후 월 5건 이상의 자발적 문의 확보.</p>
+        <div class="case-result">→ 3개월 만에 월 계약 건수 0건 → 6건</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">CASE 02</div>
+        <h4>손보 설계사 B님 — 인스타그램 브랜딩</h4>
+        <p>팔로워 50명에서 시작해 보험 심의 완료 콘텐츠로 꾸준히 업로드. 6개월 후 팔로워 1,200명 달성 및 상담 문의 월 12건.</p>
+        <div class="case-result">→ 인스타그램 통한 신규 고객 비율 70%</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">CASE 03</div>
+        <h4>GA 소속 설계사 C님 — 통합 운영</h4>
+        <p>인스타+블로그 동시 운영으로 두 채널 모두 최적화. 브랜딩 확립 후 고객 재소개율까지 상승.</p>
+        <div class="case-result">→ DB 구매비용 50% 절감 · 계약 성사율 20% 증가</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-tag">CASE 04</div>
+        <h4>리쿠르팅 목적 설계사 D님 — 조직 증대 브랜딩</h4>
+        <p>신규 설계사 리쿠르팅을 목표로 전문성 중심 콘텐츠 발행. 설계사 지망생 및 이직 희망자 대상 자연 유입 구조 구축.</p>
+        <div class="case-result">→ 6개월 내 리쿠르팅 문의 월 8건 달성 · 조직원 확대</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-label reveal">서비스 프로세스</div>
+    <h2 class="section-title reveal">이렇게 진행됩니다</h2>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-badge">무료</div>
+          <h3>초기 상담 & 브랜딩 방향 설정</h3>
+          <p>설계사님의 주력 상품, 타겟 고객, 현재 채널 상황을 파악합니다. 업계 이해도를 바탕으로 어떤 콘텐츠 방향이 효과적일지 함께 설계합니다.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-badge">핵심 차별점</div>
+          <h3>보험협회 심의 신청 & 승인</h3>
+          <p>보험 관련 콘텐츠는 반드시 보험협회의 사전 심의를 통과해야 합니다. 저희가 심의 서류 작성부터 제출, 승인까지 모두 대행합니다. 설계사님은 심의를 신경 쓰지 않아도 됩니다.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>콘텐츠 제작 & 채널 발행</h3>
+          <p>심의 완료된 콘텐츠를 인스타그램, 블로그에 최적화하여 발행합니다. 알고리즘을 고려한 해시태그, 키워드 전략으로 자연 유입을 극대화합니다.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>관심 고객 연결 & 월간 리포트</h3>
+          <p>콘텐츠를 통해 유입된 관심 고객이 설계사님께 직접 연락합니다. 매월 채널 성과 리포트를 제공해 투명하게 결과를 공유합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-label reveal" style="color:var(--gold)">요금 안내</div>
+  <h2 class="section-title reveal" style="color:var(--white)">부담 없이 시작하세요</h2>
+  <div class="pricing-cards">
+    <div class="pricing-card featured reveal">
+      <div class="pricing-label">⭐ BASIC PLAN</div>
+      <div class="pricing-price">30<span>만원 / 월</span></div>
+      <p class="pricing-desc">보험설계사 콘텐츠 마케팅<br>입문을 위한 기본 플랜</p>
+      <ul class="pricing-features">
+        <li>보험협회 심의 대행 포함</li>
+        <li>인스타그램 콘텐츠 운영</li>
+        <li>블로그 콘텐츠 운영</li>
+        <li>월간 성과 리포트</li>
+        <li>채널 방향성 컨설팅</li>
+      </ul>
+      <a class="btn-primary" href="https://pf.kakao.com/_xgnxcfn" target="_blank" style="display:block;text-align:center;">시작하기</a>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-label">CUSTOM PLAN</div>
+      <div class="pricing-price" style="font-size:32px;line-height:1.3;">인스타 / 블로그<br>대행 · 컨설팅</div>
+      <p class="pricing-desc">규모와 니즈에 따라<br>맞춤 견적으로 진행</p>
+      <ul class="pricing-features">
+        <li>채널 단독 집중 운영</li>
+        <li>심화 1:1 컨설팅</li>
+        <li>GA 소속 팀 단위 운영</li>
+        <li>퍼스널 브랜딩 전략 수립</li>
+      </ul>
+      <a class="btn-outline" href="https://pf.kakao.com/_xgnxcfn" target="_blank" style="display:block;text-align:center;padding:16px;">개별 문의</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / ABOUT -->
+<section class="trust">
+  <div class="trust-inner">
+    <div class="trust-left reveal">
+      <div class="section-label">대표 소개</div>
+      <h2>보험을 알고<br>마케팅을 하는<br>사람이 다릅니다</h2>
+      <p style="margin-top:20px;">
+        성공솔루션 대표는 원수사 2년 · 대리점 1년 경력을 보유하고 있습니다.
+        설계사의 업무 환경, 고객 심리, 심의 절차를 직접 경험했기 때문에
+        업계 외부에서는 절대 알 수 없는 실질적인 전략을 구사합니다.
+      </p>
+    </div>
+    <div class="trust-right">
+      <div class="trust-item reveal">
+        <div class="trust-dot"></div>
+        <div>
+          <h4>원수사 2년 · 대리점 1년 현직 경력</h4>
+          <p>총 3년간 보험업계 내부에서의 경험으로 설계사의 언어와 문화를 깊이 이해합니다.</p>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-dot"></div>
+        <div>
+          <h4>보험협회 심의 절차 전문</h4>
+          <p>심의 없이 발행된 보험 콘텐츠의 법적 리스크를 이해하고, 올바른 절차로 안전하게 운영합니다.</p>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-dot"></div>
+        <div>
+          <h4>설계사 특화 콘텐츠 전략</h4>
+          <p>일반 마케터가 만드는 콘텐츠가 아닌, 보험 상품의 가치를 정확하게 전달하는 콘텐츠를 만듭니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2 class="reveal">지금 바로<br>무료 상담 신청하세요</h2>
+  <p class="reveal">먼저 현재 상황을 공유해 주시면, 맞춤 방향을 안내해 드립니다</p>
+  <div class="cta-buttons reveal">
+    <a class="btn-dark" href="https://pf.kakao.com/_xgnxcfn" target="_blank">💬 카카오톡 채널 상담</a>
+  </div>
+  <div class="cta-contact reveal">
+    <strong>전화 문의</strong> 010-6565-7221 &nbsp;|&nbsp; <strong>카카오톡 채널</strong> @성공솔루션
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">성공솔루션</div>
+  <p>보험설계사 브랜딩 전문 광고대행사<br>
+  📞 010-6565-7221 &nbsp;|&nbsp; 카카오톡 채널 @성공솔루션<br><br>
+  © 2024 성공솔루션. All rights reserved.</p>
+</footer>
+
+<!-- Kakao Float Button -->
+<a class="kakao-float" href="https://pf.kakao.com/_xgnxcfn" target="_blank">
+  💬 지금 바로 상담
+</a>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
